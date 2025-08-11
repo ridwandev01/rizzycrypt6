@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arcium Excel Demo</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #2d1b69 0%, #1a0a3e 100%); 
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            color: #333;
+        }
+        .caption-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .caption-section h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .insight-box {
+            background: #f8f9fa;
+            border-left: 5px solid #007acc;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .arcium-pitch {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .student-note {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-style: italic;
+            text-align: center;
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+        .toggle { 
+            text-align: center; 
+            margin: 20px 0; 
+        }
+        .btn { 
+            padding: 10px 20px; 
+            margin: 0 10px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px; 
+        }
+        .btn.active { 
+            background: #007acc; 
+            color: white; 
+        }
+        .btn.inactive { 
+            background: #ddd; 
+            color: #666; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background: #ff6b35; 
+            color: white; 
+        }
+        .secure th { 
+            background: #28a745; 
+        }
+        .total-row { 
+            background: #ffe6e6; 
+            font-weight: bold; 
+        }
+        .secure .total-row { 
+            background: #d4edda; 
+        }
+        .chart { 
+            text-align: center; 
+            margin: 20px 0; 
+        }
+        .summary { 
+            background: #f8d7da; 
+            border: 1px solid #f5c6cb; 
+            padding: 20px; 
+            border-radius: 5px; 
+            margin: 20px 0; 
+        }
+        .summary.secure { 
+            background: #d4edda; 
+            border-color: #c3e6cb; 
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px 0;
+            border-top: 2px solid #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 0 0 8px 8px;
+            margin: 40px -30px -30px -30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="caption-section">
+            <h1>Nigeria Banking Sector: Data Security Analysis</h1>
+            <p style="font-size: 16px; line-height: 1.6; color: #333; margin: 20px 0;">
+                A comprehensive assessment of data security incidents across Nigeria's banking infrastructure reveals critical vulnerabilities requiring immediate attention and strategic solutions.
+            </p>
+            <p style="font-size: 18px; font-weight: 600; text-align: center; color: #007acc; margin: 25px 0;">
+                Executive Summary & Impact Assessment
+            </p>
+        </div>
+        
+        <div class="header">
+            <h2>Nigeria Banking Data Breach Analysis</h2>
+            <p>Q4 2024 - H1 2025</p>
+        </div>
+        
+        <div class="toggle">
+            <button class="btn active" onclick="showCurrent()">Current Problem</button>
+            <button class="btn inactive" onclick="showArcium()">With Arcium</button>
+        </div>
+        
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Time Period</th>
+                    <th>Accounts Breached</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Q4 2024</td>
+                    <td id="q4">90,000</td>
+                    <td id="status1">Exposed</td>
+                </tr>
+                <tr>
+                    <td>Q1 2025</td>
+                    <td id="q1">10,000</td>
+                    <td id="status2">Exposed</td>
+                </tr>
+                <tr>
+                    <td>Q2 2025</td>
+                    <td id="q2">35,000</td>
+                    <td id="status3">Exposed</td>
+                </tr>
+                <tr class="total-row">
+                    <td>H1 2025 Total</td>
+                    <td id="total">135,000</td>
+                    <td id="statusTotal">Critical</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="summary" id="summary">
+            <h3 id="summaryTitle">The Current Crisis</h3>
+            <p id="summaryText">
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li><strong>135,000+ accounts breached</strong> in Nigerian banking sector</li>
+                    <li>Personal financial data exposed to hackers</li>
+                    <li>Customer trust severely damaged</li>
+                    <li>Estimated ₦23.2B+ in losses</li>
+                </ul>
+            </p>
+        </div>
+        
+        <div class="insight-box">
+            <p style="font-size: 16px; margin: 0; color: #333;">
+                <strong>The banking sector alone recorded over 135,000 breaches—nearly 44% of all reported incidents nationwide.</strong>
+            </p>
+            <p style="margin: 15px 0 0 0; color: #666;">
+            <ul style="margin: 10px 0; padding-left: 20px; color: #666;">
+                <li>That's personal financial data exposed.</li>
+                <li>That's trust broken across digital systems.</li>
+            </ul>
+            </p>
+        </div>
+        
+        <div class="chart">
+            <h3>Impact Visualization</h3>
+            <p id="chartText">135,000+ Nigerians affected by data breaches</p>
+        </div>
+        
+        <div class="arcium-pitch" id="arciumPitch" style="display: none;">
+            <h3 style="margin-top: 0;">But it doesn't have to stay this way.</h3>
+            <p style="font-size: 18px; margin: 15px 0;">
+                🔐 <strong>Arcium offers a powerful shift.</strong>
+            </p>
+            <p style="margin: 15px 0;">
+                With encrypted computation, data stays encrypted even while in use. No more tradeoffs between privacy and functionality.
+            </p>
+        </div>
+        
+        <div class="student-note">
+            <p style="margin: 0; font-size: 16px; color: #0066cc;">
+                "As someone passionate about data, I believe in solutions that protect people—not just process numbers."
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>Prepared by Rizzycrypt</p>
+        </div>
+    </div>
+    
+    <script>
+        function showCurrent() {
+            // Update buttons
+            document.querySelectorAll('.btn')[0].className = 'btn active';
+            document.querySelectorAll('.btn')[1].className = 'btn inactive';
+            
+            // Update table
+            document.getElementById('dataTable').className = '';
+            document.getElementById('q4').textContent = '90,000';
+            document.getElementById('q1').textContent = '10,000';
+            document.getElementById('q2').textContent = '35,000';
+            document.getElementById('total').textContent = '135,000';
+            
+            document.getElementById('status1').textContent = 'Exposed';
+            document.getElementById('status2').textContent = 'Exposed';
+            document.getElementById('status3').textContent = 'Exposed';
+            document.getElementById('statusTotal').textContent = 'Critical';
+            
+            // Update summary
+            document.getElementById('summary').className = 'summary';
+            document.getElementById('summaryTitle').textContent = 'The Current Crisis';
+            document.getElementById('summaryText').innerHTML = `
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li><strong>135,000+ accounts breached</strong> in Nigerian banking sector</li>
+                    <li>Personal financial data exposed to hackers</li>
+                    <li>Customer trust severely damaged</li>
+                    <li>Estimated ₦23.2B+ in losses</li>
+                </ul>
+            `;
+            
+            document.getElementById('chartText').textContent = '135,000+ Nigerians affected by data breaches';
+            
+            // Hide Arcium pitch
+            document.getElementById('arciumPitch').style.display = 'none';
+        }
+        
+        function showArcium() {
+            // Update buttons
+            document.querySelectorAll('.btn')[0].className = 'btn inactive';
+            document.querySelectorAll('.btn')[1].className = 'btn active';
+            
+            // Update table
+            document.getElementById('dataTable').className = 'secure';
+            document.getElementById('q4').textContent = '0';
+            document.getElementById('q1').textContent = '0';
+            document.getElementById('q2').textContent = '0';
+            document.getElementById('total').textContent = '0';
+            
+            document.getElementById('status1').textContent = 'Protected';
+            document.getElementById('status2').textContent = 'Protected';
+            document.getElementById('status3').textContent = 'Protected';
+            document.getElementById('statusTotal').textContent = 'Secure';
+            
+            // Update summary
+            document.getElementById('summary').className = 'summary secure';
+            document.getElementById('summaryTitle').textContent = 'Arcium Solution';
+            document.getElementById('summaryText').innerHTML = `
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li><strong>Zero accounts breached</strong> - All data encrypted</li>
+                    <li>Banks collaborate without sharing customer data</li>
+                    <li>Customer trust restored</li>
+                    <li>Zero breach losses</li>
+                </ul>
+            `;
+            
+            document.getElementById('chartText').textContent = 'Zero breaches with Arcium encrypted computation';
+            
+            // Show Arcium pitch
+            document.getElementById('arciumPitch').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
